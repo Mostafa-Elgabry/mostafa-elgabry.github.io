@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mostafa Elgabry | n8n &amp; AI Automation Engineer · PMP®</title>
+<meta name="description" content="Portfolio of Eng. Mostafa Elgabry: n8n and Gemini automation projects built end to end, with deterministic code guardrails and self-healing error handling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+          arabic: ['Cairo', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+    --bg: #050811;
+    --card: #0b1120;
+    --line: rgba(99, 102, 241, 0.22);
+    --tx: #eef2ff;
+    --mut: #94a3b8;
+    --a: #34d399;
+    --b: #6366f1;
+    --c: #f472b6;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--tx);
+    font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  /* Top Scroll Progress Bar */
+  #scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #34d399, #6366f1, #f472b6);
+    box-shadow: 0 0 14px rgba(52, 211, 153, 0.85);
+    z-index: 9999;
+    transition: width 0.08s linear;
+  }
+
+  /* Architectural Engineering Blueprint Grid Overlay */
+  .blueprint-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.045) 1px, transparent 1px),
+      radial-gradient(circle at 18% 15%, rgba(52, 211, 153, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 82% 70%, rgba(99, 102, 241, 0.09) 0%, transparent 50%);
+    background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+  }
+
+  #net {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  /* Orbital Avatar Rings */
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes spinRev { to { transform: rotate(-360deg); } }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  .orbit-outer { animation: spinSlow 24s linear infinite; }
+  .orbit-inner { animation: spinRev 16s linear infinite; }
+  .avatar-float { animation: floatY 5.5s ease-in-out infinite; }
+
+  /* Typing Headline Gradient */
+  .gradient-headline {
+    background: linear-gradient(90deg, #34d399, #6366f1, #f472b6, #34d399);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 6s linear infinite;
+  }
+  @keyframes shimmerGrad { to { background-position: 250% center; } }
+  .cur {
+    border-right: 3px solid #34d399;
+    padding-right: 4px;
+    animation: blinkCur 0.9s steps(1) infinite;
+  }
+  @keyframes blinkCur { 50% { border-color: transparent; } }
+
+  /* Spotlight Card Hover Glow */
+  .spotlight-card {
+    position: relative;
+    background: rgba(11, 17, 32, 0.86);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      520px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(52, 211, 153, 0.11),
+      rgba(99, 102, 241, 0.06) 40%,
+      transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .spotlight-card:hover::before { opacity: 1; }
+  .spotlight-card:hover {
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow: 0 20px 55px -15px rgba(99, 102, 241, 0.25);
+  }
+  .spotlight-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Infinite Marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1rem;
+    animation: marqueeScroll 32s linear infinite;
+  }
+  .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Reveal on Scroll */
+  .rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.2, 0.75, 0.2, 1), transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+  .rv.in { opacity: 1; transform: translateY(0); }
+
+  /* Media styling */
+  .shots img, .shots video {
+    width: 100%;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+    display: block;
+    background: #070b14;
+  }
+  .shots img { cursor: zoom-in; }
+  .shots img:hover {
+    transform: scale(1.015);
+    border-color: #34d399;
+  }
+
+  /* Lightbox */
+  #lb {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 14, 0.92);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: zoom-out;
+    padding: 1.5rem;
+  }
+  #lb img {
+    max-width: 94vw;
+    max-height: 90vh;
+    border-radius: 1rem;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+  }
+
+  @keyframes pulseNode {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+    50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  }
+  .node-active { animation: pulseNode 1.6s infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
+
+<!-- Top Gradient Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- Dual-Layer Engineering Blueprint + Neural Canvas -->
+<div class="blueprint-bg"></div>
+<canvas id="net"></canvas>
+
+<!-- Reusable SVG Symbols -->
+<svg width="0" height="0" class="hidden" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 32 32">
+      <g fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="6" cy="8" r="3.5"/>
+        <circle cx="6" cy="24" r="3.5"/>
+        <path d="M9.5 8h4q3.5 0 3.5 4v4M9.5 24h4q3.5 0 3.5-4v-4M17 16h3" stroke="#6366f1"/>
+        <rect x="20" y="10.5" width="10" height="11" rx="3"/>
+      </g>
+    </symbol>
+    <symbol id="gh" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/>
+    </symbol>
+    <symbol id="li" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5z"/>
+    </symbol>
+    <symbol id="ml" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M3 7l9 6 9-6"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Sticky Glassmorphic Navigation -->
+<nav class="sticky top-0 z-40 border-b border-indigo-500/20 bg-[#050811]/85 backdrop-blur-xl">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+    <a href="#" class="flex items-center gap-2.5 text-slate-100 font-bold tracking-tight group">
+      <svg class="w-8 h-8 drop-shadow-[0_0_10px_rgba(52,211,153,0.65)] group-hover:scale-105 transition-transform">
+        <use href="#logo"/>
+      </svg>
+      <span class="text-sm sm:text-base">Eng. Mostafa Elgabry</span>
+      <span class="font-mono text-[11px] tracking-widest text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 rounded-full px-2.5 py-0.5">
+        GBRY_N8
+      </span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+      <a href="#work" class="hover:text-emerald-400 transition-colors">Projects</a>
+      <a href="#skills" class="hover:text-emerald-400 transition-colors">Architecture</a>
+      <a href="#about" class="hover:text-emerald-400 transition-colors">Engineering DNA</a>
+      <a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <button onclick="toggleChatWidget()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-indigo-500/40 bg-indigo-500/15 text-indigo-200 hover:bg-indigo-500/25 hover:border-emerald-400 transition-all cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Ask GBRY AI</span>
+      </button>
+      <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-400 to-indigo-500 text-slate-950 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all">
+        Let's Automate
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section: Split Layout with Avatar Orbital Frame + Live n8n Execution Simulator -->
+<header class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+    <!-- Left Column: Identity & Value Proposition -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span>DEPI Graduate · Round 5 · Giza, Egypt</span>
+        <span class="text-slate-500">|</span>
+        <span class="font-mono text-indigo-300">PMP® · RMP®</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-[3.55rem] font-extrabold tracking-tight leading-[1.12] text-white">
+        I build <br class="hidden sm:block">
+        <span id="typing-target" class="gradient-headline cur">n8n &amp; AI workflows</span><br>
+        that run without babysitting.
+      </h1>
+
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+        Automation engineer with <strong class="text-emerald-400 font-semibold">7+ years in construction quality control</strong>. I connect <span class="text-indigo-300 font-medium">Gemini, WhatsApp, Telegram and Google Sheets</span> into workflows that read messy input, apply fixed rules in code, and alert me when something breaks.
+      </p>
+
+      <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-indigo-500/25 bg-[#0b1120]/90" dir="rtl" lang="ar">
+        <span class="text-emerald-400 text-lg">⚡</span>
+        <p class="font-arabic text-sm sm:text-base font-bold text-slate-200">
+          أتمتة ذكية بـ n8n بخلفية هندسية حقيقية — دقة في التنفيذ، حوكمة في الكود، وصفر أخطاء عشوائية.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="#work" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 shadow-xl shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all">
+          <span>See the projects</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <a href="https://github.com/gabryGX" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0b1120] border border-slate-700/80 hover:border-emerald-400/60 hover:text-emerald-300 hover:-translate-y-0.5 transition-all">
+          <svg class="w-5 h-5"><use href="#gh"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/mostafa-elgabry" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0b1120] border border-slate-700/80 hover:border-indigo-400/60 hover:text-indigo-300 hover:-translate-y-0.5 transition-all">
+          <svg class="w-5 h-5"><use href="#li"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Orbital Avatar + Interactive Live n8n Execution Simulator -->
+    <div class="lg:col-span-5 flex flex-col items-center gap-6">
+      <div class="relative flex items-center justify-center w-52 h-52 sm:w-56 sm:h-56 avatar-float">
+        <div class="absolute inset-0 rounded-full border border-dashed border-emerald-400/45 orbit-outer"></div>
+        <div class="absolute inset-3 rounded-full border-2 border-t-indigo-500 border-r-pink-500/50 border-b-emerald-400 border-l-transparent orbit-inner"></div>
+        <div class="absolute inset-5 rounded-full bg-gradient-to-tr from-emerald-500/25 to-indigo-500/25 blur-xl"></div>
+        <!-- Exact User Avatar Image -->
+        <img
+          class="avatar relative w-40 h-40 sm:w-44 sm:h-44 rounded-full object-cover border-4 border-[#050811] shadow-[0_0_0_2px_#34d399,0_0_35px_rgba(52,211,153,0.35)]"
+          src="data:image/jpeg;base64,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" data-bak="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"
+          alt="Eng. Mostafa Elgabry"
+        >
+      </div>
+
+      <!-- Live Interactive n8n Execution Simulator -->
+      <div class="w-full rounded-2xl border border-indigo-500/30 bg-[#080d1a]/95 shadow-2xl shadow-indigo-950/50 overflow-hidden font-mono text-xs">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-[#0e1629] border-b border-indigo-500/20">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 text-slate-400 text-[11px]">n8n-prod // GBRY_Orchestrator.json</span>
+          </div>
+          <button id="run-sim-btn" onclick="triggerWorkflowSim()" class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition-colors cursor-pointer text-[11px] font-semibold">
+            ▶ Trigger Run
+          </button>
+        </div>
+
+        <div id="sim-console" class="p-4 space-y-2.5 text-slate-300">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>STATUS: <strong id="sim-status" class="text-emerald-400">● READY (IDLE)</strong></span>
+            <span id="sim-latency">Latency: 1.18s</span>
+          </div>
+          <div class="space-y-1.5 pt-1" id="sim-steps">
+            <div class="flex items-center gap-2 p-1.5 rounded bg-slate-900/80 border border-slate-800">
+              <span class="text-emerald-400">✓</span>
+              <span class="text-indigo-300">[1. Webhook]</span>
+              <span class="truncate text-slate-400">Incoming Arabic/EN payload sanitized</span>
+            </div>
+            <div class="flex items-center gap-2 p-1.5 rounded bg-slate-900/80 border border-slate-800">
+              <span class="text-emerald-400">✓</span>
+              <span class="text-emerald-300">[2. Gemini 2.5]</span>
+              <span class="truncate text-slate-400">Intent &amp; entities extracted (JSON schema)</span>
+            </div>
+            <div class="flex items-center gap-2 p-1.5 rounded bg-slate-900/80 border border-slate-800">
+              <span class="text-emerald-400">✓</span>
+              <span class="text-pink-400">[3. Code Guard]</span>
+              <span class="truncate text-slate-400">Deterministic rules &amp; budget verified</span>
+            </div>
+            <div class="flex items-center gap-2 p-1.5 rounded bg-slate-900/80 border border-slate-800">
+              <span class="text-emerald-400">✓</span>
+              <span class="text-amber-300">[4. Delivery]</span>
+              <span class="truncate text-slate-400">Synced to Sheets + Telegram alert sent</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Stats Grid -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+    <div class="spotlight-card p-5 text-center">
+      <b class="text-3xl sm:text-4xl font-extrabold text-emerald-400 block" data-n="5">0</b>
+      <span class="text-xs sm:text-sm text-slate-400 mt-1 block">End-to-End Projects</span>
+    </div>
+    <div class="spotlight-card p-5 text-center">
+      <b class="text-3xl sm:text-4xl font-extrabold text-indigo-400 block" data-n="83" data-s="%">0</b>
+      <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Faster Reports (6h → 1h)</span>
+    </div>
+    <div class="spotlight-card p-5 text-center">
+      <b class="text-3xl sm:text-4xl font-extrabold text-pink-400 block" data-n="300" data-s="+">0</b>
+      <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Reports a Month at Work</span>
+    </div>
+    <div class="spotlight-card p-5 text-center">
+      <b class="text-3xl sm:text-4xl font-extrabold text-teal-300 block" data-n="7" data-s="+">0</b>
+      <span class="text-xs sm:text-sm text-slate-400 mt-1 block">Years in the Field</span>
+    </div>
+  </div>
+</header>
+
+<!-- Infinite Tech Stack & Engineering Marquee -->
+<div class="relative z-10 border-y border-indigo-500/20 bg-[#080d1a]/80 py-3.5 marquee-wrap">
+  <div class="marquee-track font-mono text-xs sm:text-sm text-slate-300">
+    <span class="px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">⚡ n8n Orchestration</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">✦ Gemini 2.5 Flash &amp; Pro</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-300">🧠 Hybrid RAG &amp; Vector Search</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900">JS Deterministic Guardrails</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">WhatsApp Cloud API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">Telegram Human-in-the-Loop</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Meta Graph API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">Google Sheets &amp; Gmail API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">PMP® &amp; RMP® Governance</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">⚡ n8n Orchestration</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">✦ Gemini 2.5 Flash &amp; Pro</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-300">🧠 Hybrid RAG &amp; Vector Search</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900">JS Deterministic Guardrails</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">WhatsApp Cloud API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">Telegram Human-in-the-Loop</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Meta Graph API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">Google Sheets &amp; Gmail API</span>
+    <span class="px-3.5 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">PMP® &amp; RMP® Governance</span>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+  <!-- PROJECTS SECTION -->
+  <section id="work" class="py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 rv">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Featured Systems</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Projects</h2>
+        <p class="text-slate-400 mt-2 max-w-2xl">
+          Each one comes with importable workflows, and most have a README and a separate error-alert workflow. Demo pages use sample data.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="project-filters">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-400 text-slate-950 transition-all cursor-pointer">All (5)</button>
+        <button data-filter="rag" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b1120] text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all cursor-pointer">RAG &amp; Agents</button>
+        <button data-filter="bots" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b1120] text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all cursor-pointer">WhatsApp &amp; DMs</button>
+        <button data-filter="hr" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b1120] text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all cursor-pointer">HR &amp; Career</button>
+      </div>
+    </div>
+
+    <!-- LATEST PROJECT: MADNY-AI -->
+    <article id="proj-madny" data-cat="rag bots" class="project-item spotlight-card p-6 sm:p-8 mb-10 border-amber-500/45 rv">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/35">★ Latest · Construction project controls</span>
+        <span class="font-mono text-xs text-pink-400 border border-pink-500/30 bg-pink-500/10 rounded-full px-3 py-0.5">Demo data</span>
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">MADNY-AI (مدني AI), from a WhatsApp file to a project report</h3>
+      <p class="text-slate-300 leading-relaxed max-w-4xl">
+        Send a cost workbook, drawing register or technical document on WhatsApp, or upload it through a form. n8n detects the type, code calculates CPI, SPI, variances and latest revisions, and Gemini writes a brief with priorities and next actions. The report arrives by email in English and Arabic, with a short WhatsApp summary. The AI explains; the engineer decides.
+      </p>
+      <div class="flex flex-wrap gap-2 my-5">
+        <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">n8n</span> <span class="text-xs font-mono px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Gemini</span> <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">WhatsApp Cloud API</span> <span class="text-xs font-mono px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">Gmail</span> <span class="text-xs font-mono px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">EVM: CPI / SPI</span>
+      </div>
+      <div class="shots grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <video src="madny-ai/demo.mp4" poster="madny-ai/poster.jpg" controls preload="metadata" playsinline class="sm:col-span-2" style="aspect-ratio:4/5;width:100%;max-width:420px;justify-self:center;" onerror="handleVideoFallback(this, 'MADNY-AI Walkthrough', 'madny-ai/demo.mp4')"></video>
+        <img src="madny-ai/screenshots/workflow.png" alt="MADNY-AI n8n workflow after a successful run" class="sm:col-span-2" loading="lazy" onerror="handleMediaFallback(this, 'MADNY-AI n8n workflow after a successful run', 'madny-ai/screenshots/workflow.png')">
+        <img src="madny-ai/screenshots/whatsapp-summary.jpg" alt="WhatsApp cost summary" loading="lazy" onerror="handleMediaFallback(this, 'WhatsApp cost summary', 'madny-ai/screenshots/whatsapp-summary.jpg')">
+        <img src="madny-ai/screenshots/email-ar.jpg" alt="Arabic email report" loading="lazy" onerror="handleMediaFallback(this, 'Arabic email report', 'madny-ai/screenshots/email-ar.jpg')">
+        <img src="madny-ai/screenshots/email-en.jpg" alt="English email report" class="sm:col-span-2" loading="lazy" onerror="handleMediaFallback(this, 'English email report', 'madny-ai/screenshots/email-en.jpg')">
+      </div>
+      <div class="flex flex-wrap gap-4 mt-6 pt-5 border-t border-slate-800/80 text-sm font-semibold">
+        <a href="madny-ai/" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 hover:underline">↗ Interactive simulator</a>
+        <a href="madny-ai/workflow.json" download class="inline-flex items-center gap-1.5 text-indigo-300 hover:text-indigo-200 hover:underline">⚡ Workflow (JSON)</a>
+      </div>
+    </article>
+
+    <!-- FEATURED PROJECT: DARAK AI -->
+    <article id="proj-darak" data-cat="rag" class="project-item spotlight-card p-6 sm:p-9 mb-10 border-indigo-500/45 bg-gradient-to-br from-[#0b1120] via-[#0e162c] to-[#131b3a] rv">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+          ★ Featured · DEPI graduation project
+        </span>
+        <span class="font-mono text-xs text-indigo-300">v4.1 Architecture</span>
+      </div>
+
+      <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+        Darak AI (دارك), Real-Estate Listing Matcher &amp; RAG Consultant
+      </h3>
+      <p class="text-slate-300 leading-relaxed max-w-4xl">
+        An end-to-end assistant for the Egyptian property market. It understands requests in Egyptian Arabic and English, answers in the same language, retrieves verified listings with hybrid RAG, labels fair-price estimates separately from listed prices, and links every recommendation to its original ad.
+      </p>
+
+      <!-- Darak Mini Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 my-6">
+        <div class="rounded-xl bg-[#070b14]/80 border border-indigo-500/25 p-4 text-center">
+          <b class="text-2xl font-extrabold text-emerald-400 block">4</b>
+          <small class="text-xs text-slate-400">ways to reach it: web chat, Telegram, register tab, n8n forms</small>
+        </div>
+        <div class="rounded-xl bg-[#070b14]/80 border border-indigo-500/25 p-4 text-center">
+          <b class="text-2xl font-extrabold text-indigo-400 block">5</b>
+          <small class="text-xs text-slate-400">pipelines in one workflow, plus an error workflow</small>
+        </div>
+        <div class="rounded-xl bg-[#070b14]/80 border border-indigo-500/25 p-4 text-center">
+          <b class="text-2xl font-extrabold text-pink-400 block">7</b>
+          <small class="text-xs text-slate-400">benchmark cases scored by an LLM judge</small>
+        </div>
+        <div class="rounded-xl bg-[#070b14]/80 border border-indigo-500/25 p-4 text-center">
+          <b class="text-2xl font-extrabold text-teal-300 block">200</b>
+          <small class="text-xs text-slate-400">generated test listings and 10 buyers</small>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Stage Pipeline Explorer -->
+      <div class="rounded-2xl border border-indigo-500/30 bg-[#060a14]/90 p-4 sm:p-5 mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Interactive Pipeline Inspector (Click any stage)</span>
+          <span class="text-[11px] text-slate-500">5 Automated Pipelines</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="darak-stages">
+          <button onclick="selectDarakStage(0)" class="darak-stage-btn active px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200 cursor-pointer transition-all">
+            1 · Daily ingestion &amp; self-healing extraction
+          </button>
+          <span class="text-emerald-400 font-bold">→</span>
+          <button onclick="selectDarakStage(1)" class="darak-stage-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/35 bg-indigo-500/10 text-slate-300 hover:border-emerald-400/50 cursor-pointer transition-all">
+            2 · Hybrid RAG index &amp; matching
+          </button>
+          <span class="text-emerald-400 font-bold">→</span>
+          <button onclick="selectDarakStage(2)" class="darak-stage-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/35 bg-indigo-500/10 text-slate-300 hover:border-emerald-400/50 cursor-pointer transition-all">
+            3 · Property Agent &amp; evaluation
+          </button>
+          <span class="text-emerald-400 font-bold">→</span>
+          <button onclick="selectDarakStage(3)" class="darak-stage-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/35 bg-indigo-500/10 text-slate-300 hover:border-emerald-400/50 cursor-pointer transition-all">
+            4 · Registration &amp; delivery
+          </button>
+          <span class="text-emerald-400 font-bold">→</span>
+          <button onclick="selectDarakStage(4)" class="darak-stage-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/35 bg-indigo-500/10 text-slate-300 hover:border-emerald-400/50 cursor-pointer transition-all">
+            5 · Monitoring
+          </button>
+        </div>
+        <div id="darak-stage-detail" class="mt-3.5 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-300">
+          <strong class="text-emerald-400">1 · Daily ingestion &amp; self-healing extraction:</strong> Masks phones and emails, extracts fields with an LLM, validates the schema, retries with a stronger model, and flags what is still bad as <code class="text-pink-300">needs_review</code>.
+        </div>
+      </div>
+
+      <!-- 6 Architecture Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-7">
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Self-healing extraction</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Masks phones and emails, extracts fields with an LLM, validates the schema, retries with a stronger model, and flags what is still bad as needs_review.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Hybrid RAG</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Vector search finds candidates. Code enforces area, budget, rooms and payment. The AI only explains why a listing fits. The index rebuilds on start and every 6 hours.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Property Agent</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">One agent for web chat and Telegram with per-session memory and tools: RAG search, listings lookup, save buyer, and escalate to a human.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Fair-price estimate</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Compares price per m² with the area median, needs a minimum number of comparables, and always labels the result as an estimate.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Guardrails</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Allowed sources only, original link on every answer, no filtering by religion, nationality or family status, and prompt-injection detection.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-[#070b14]/75 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+          <h4 class="font-bold text-emerald-400 text-sm mb-1.5">Monitoring</h4>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Any node failure is logged to Sheets and emailed in parallel, so the alert still goes out if Sheets is down.</p>
+        </div>
+      </div>
+
+      <!-- Exact Screenshots & Video with Smart Fallback -->
+      <div class="shots grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <img src="real-estate/Screenshot%202026-12-13%20204155.png" alt="Real-estate workflow canvas in n8n" class="sm:col-span-2" onerror="handleMediaFallback(this, 'n8n 5-Pipeline Architecture Canvas', 'real-estate/Screenshot 2026-12-13 204155.png')">
+        <img src="real-estate/Screenshot%202026-12-13%20221807.png" alt="Darak chat advisor" onerror="handleMediaFallback(this, 'Darak Bilingual Chat Advisor (AR/EN)', 'real-estate/Screenshot 2026-12-13 221807.png')">
+        <img src="real-estate/Screenshot%202026-12-13%20221439.png" alt="Darak results list" onerror="handleMediaFallback(this, 'Verified Listings & Fair-Price Cards', 'real-estate/Screenshot 2026-12-13 221439.png')">
+        <img src="real-estate/Screenshot%202026-12-13%20221510.png" alt="Darak follow-up search" onerror="handleMediaFallback(this, 'Multi-Turn Session Memory Search', 'real-estate/Screenshot 2026-12-13 221510.png')">
+        <video src="real-estate/WhatsApp%20Video%202026-12-09%20at%2023.52.23.mp4" controls preload="metadata" onerror="handleVideoFallback(this, 'Darak AI Live Walkthrough Demo', 'real-estate/WhatsApp Video 2026-12-09 at 23.52.23.mp4')"></video>
+      </div>
+
+      <!-- Exact Links -->
+      <div class="flex flex-wrap gap-4 mt-6 pt-5 border-t border-slate-800/80 text-sm font-semibold">
+        <a href="https://gabrygx.github.io/real-estate-listing-matcher/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 hover:underline">↗ Demo site</a>
+        <a href="https://github.com/gabryGX/real-estate-listing-matcher" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-indigo-300 hover:text-indigo-200 hover:underline">📄 README &amp; architecture</a>
+        <a href="https://github.com/gabryGX/real-estate-listing-matcher" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 hover:underline">⚡ Main workflow (JSON)</a>
+        <a href="https://github.com/gabryGX/real-estate-listing-matcher" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-pink-400 hover:text-pink-300 hover:underline">🛡️ Error workflow (JSON)</a>
+      </div>
+    </article>
+
+    <!-- PROJECT 2: DAWAA -->
+    <article id="proj-dawaa" data-cat="bots" class="project-item spotlight-card p-6 sm:p-8 mb-8 rv">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block font-mono text-xs text-pink-400 border border-pink-500/30 bg-pink-500/10 rounded-full px-3 py-0.5">Demo data</span>
+          <h3 class="text-2xl font-extrabold text-white">Dawaa, AI Pharmacy Assistant</h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Customers order on WhatsApp by text, voice note, or prescription photo. Gemini reads the request, code matches the catalog, and unclear orders go to the pharmacist on Telegram with Approve and Reject buttons before stock changes.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">n8n</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Gemini 2.5 Flash</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">WhatsApp</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">Telegram</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">Sheets</span>
+          </div>
+          <div class="pt-3">
+            <a href="https://github.com/gabryGX/dawaa-ai-pharmacy-automation" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-400 hover:text-emerald-300 hover:underline">
+              <span>Demo &amp; code</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 shots space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <img src="dawaa/voice.png" alt="Dawaa voice order and n8n execution" onerror="handleMediaFallback(this, 'Voice Note & Prescription Parser', 'dawaa/voice.png')">
+            <img src="dawaa/work%20flow.png" alt="Dawaa workflow" onerror="handleMediaFallback(this, 'Dawaa n8n + Telegram Approval Flow', 'dawaa/work flow.png')">
+          </div>
+          <video src="dawaa/VID-20261125-WA0154.mp4" controls preload="metadata" onerror="handleVideoFallback(this, 'Dawaa WhatsApp Ordering Demo Video', 'dawaa/VID-20261125-WA0154.mp4')"></video>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 3: KAAFEEN CAFÉ -->
+    <article id="proj-kaafeen" data-cat="bots" class="project-item spotlight-card p-6 sm:p-8 mb-8 rv">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 lg:order-2 space-y-4">
+          <span class="inline-block font-mono text-xs text-pink-400 border border-pink-500/30 bg-pink-500/10 rounded-full px-3 py-0.5">Demo data</span>
+          <h3 class="text-2xl font-extrabold text-white">Kaafeen Café, Order by DM</h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            Orders arrive from Messenger or Instagram in Arabic, English, or Franco. Gemini reads the intent, every price comes from Google Sheets, and the kitchen gets a Telegram ticket while the customer is notified at each step.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">n8n</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Gemini</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-300">Meta Graph API</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">Telegram</span>
+          </div>
+          <div class="pt-3">
+            <a href="https://gabrygx.github.io/Kaafeen-Cafe/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-bold text-emerald-400 hover:text-emerald-300 hover:underline">
+              <span>Demo &amp; code</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:order-1 shots grid grid-cols-2 gap-3">
+          <img src="kaafeen/screenshots/menu.png" alt="Kaafeen menu" onerror="handleMediaFallback(this, 'Google Sheets Live Menu & Pricing', 'kaafeen/screenshots/menu.png')">
+          <img src="kaafeen/screenshots/order-demo.png" alt="Simulated order" onerror="handleMediaFallback(this, 'IG/Messenger Franco-Arab Order Demo', 'kaafeen/screenshots/order-demo.png')">
+          <img src="kaafeen/screenshots/workflow.png" alt="Kaafeen workflow" class="col-span-2" onerror="handleMediaFallback(this, 'Kaafeen Omnichannel n8n Workflow', 'kaafeen/screenshots/workflow.png')">
+          <video src="kaafeen/WhatsApp%20Video%202026-11-28%20at%2016.20.23.mp4" controls preload="metadata" class="col-span-2" onerror="handleVideoFallback(this, 'Kaafeen DM Ordering Demo Video', 'kaafeen/WhatsApp Video 2026-11-28 at 16.20.23.mp4')"></video>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 4: GBRY_N8 HR -->
+    <article id="proj-hr" data-cat="rag hr" class="project-item spotlight-card p-6 sm:p-8 rv">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block font-mono text-xs text-pink-400 border border-pink-500/30 bg-pink-500/10 rounded-full px-3 py-0.5">Demo data</span>
+          <h3 class="text-2xl font-extrabold text-white">GBRY_N8, AI HR &amp; Career Automation</h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            An HR policy assistant using RAG, an AI scan that scores incoming CVs, and a career coach that emails candidates a report with next steps. Includes sanitized blueprints to download.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">n8n</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-pink-500/30 bg-pink-500/10 text-pink-300">RAG</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">Gemini</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">Gmail</span>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-3 text-sm font-bold">
+            <a href="https://github.com/gabryGX/AI-HR-Automation-Portfolio" target="_blank" rel="noopener" class="text-emerald-400 hover:text-emerald-300 hover:underline">Demo &amp; code →</a>
+            <a href="https://github.com/gabryGX/AI-HR-Automation-Portfolio" target="_blank" rel="noopener" class="text-indigo-300 hover:text-indigo-200 hover:underline">Repository ↗</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 shots grid grid-cols-2 gap-3">
+          <img src="hr/pro%201.png" alt="GBRY_N8 home" onerror="handleMediaFallback(this, 'GBRY_N8 HR Portal Interface', 'hr/pro 1.png')">
+          <img src="hr/pro2.png" alt="HR policy chat" onerror="handleMediaFallback(this, 'RAG HR Policy Knowledge Chat', 'hr/pro2.png')">
+          <img src="hr/coaching-email-report.png" alt="Coaching email report" class="col-span-2" onerror="handleMediaFallback(this, 'Automated Career Coaching Email Report', 'hr/coaching-email-report.png')">
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- HOW I BUILD / ENGINEERING METHODOLOGY -->
+  <section id="skills" class="py-16 border-t border-indigo-500/15">
+    <div class="mb-10 rv">
+      <span class="font-mono text-xs uppercase tracking-widest text-indigo-400">// Engineering Discipline</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">How I build</h2>
+      <p class="text-slate-400 mt-2">The same four habits in every project.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="spotlight-card tilt-card p-6 rv">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold mb-4">01</div>
+        <h4 class="font-bold text-lg text-emerald-400 mb-2">AI reads, code decides</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Gemini extracts intent. Prices, stock, and matching rules run in code nodes, so results are repeatable.</p>
+      </div>
+
+      <div class="spotlight-card tilt-card p-6 rv">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold mb-4">02</div>
+        <h4 class="font-bold text-lg text-indigo-300 mb-2">Human in the loop</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Low-confidence cases go to a person on Telegram before anything changes.</p>
+      </div>
+
+      <div class="spotlight-card tilt-card p-6 rv">
+        <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 font-bold mb-4">03</div>
+        <h4 class="font-bold text-lg text-pink-400 mb-2">Errors alert me</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Every project ships with an error workflow, plus retries on the nodes that call outside services.</p>
+      </div>
+
+      <div class="spotlight-card tilt-card p-6 rv">
+        <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-500/30 flex items-center justify-center text-teal-300 font-bold mb-4">04</div>
+        <h4 class="font-bold text-lg text-teal-300 mb-2">Documented and safe</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">README, sanitized JSON, no keys in the repo, and demo data clearly labeled.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 p-4 rounded-2xl border border-slate-800 bg-[#080d1a]/90 font-mono text-xs sm:text-sm text-slate-300 text-center rv">
+      n8n · Gemini &amp; prompt engineering · RAG · JavaScript · Google Sheets, Drive, Gmail · Telegram, WhatsApp, Messenger APIs · Make.com
+    </div>
+  </section>
+
+  <!-- BACKGROUND / ENGINEERING X AI TIMELINE -->
+  <section id="about" class="py-16 border-t border-indigo-500/15">
+    <div class="mb-10 rv">
+      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Civil Engineering × AI</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Background</h2>
+      <p class="text-slate-400 mt-2">Why a civil engineer builds automations.</p>
+    </div>
+
+    <div class="relative border-l-2 border-indigo-500/35 pl-7 ml-2 space-y-8 rv">
+      <div class="relative">
+        <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]"></span>
+        <div class="spotlight-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-white text-base sm:text-lg">Technical Office Engineer, Cost Control &amp; Quality Reporting</h4>
+            <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">2023 to now</span>
+          </div>
+          <small class="text-indigo-300 font-medium block mb-2">G.P.C., New Capital</small>
+          <p class="text-sm text-slate-300">About 300 reports a month. Built an n8n agent that cut test-report turnaround from <strong class="text-emerald-400">6 hours to 1</strong>.</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-indigo-400 shadow-[0_0_12px_#6366f1]"></span>
+        <div class="spotlight-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-white text-base sm:text-lg">Senior QC Engineer → QC Engineer</h4>
+            <span class="font-mono text-xs text-indigo-300 bg-indigo-500/10 border border-indigo-500/30 px-2.5 py-0.5 rounded-full">2019 to 2022</span>
+          </div>
+          <small class="text-indigo-300 font-medium block mb-2">G.P.C.</small>
+          <p class="text-sm text-slate-300">Concrete and soil QC on large projects, including monitoring 10+ batching plants.</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-pink-400 shadow-[0_0_12px_#f472b6]"></span>
+        <div class="spotlight-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-white text-base sm:text-lg">DEPI, AI Automation Workflow with n8n</h4>
+            <span class="font-mono text-xs text-pink-300 bg-pink-500/10 border border-pink-500/30 px-2.5 py-0.5 rounded-full">Round 5 · 2026</span>
+          </div>
+          <p class="text-sm text-slate-300">Four-month program, finished with a graduation project and freelance delivery.</p>
+        </div>
+      </div>
+
+      <div class="relative">
+        <span class="absolute -left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-teal-300 shadow-[0_0_12px_#5eead4]"></span>
+        <div class="spotlight-card p-5">
+          <h4 class="font-bold text-white text-base sm:text-lg">B.Sc. Civil Engineering · PMP® · RMP®</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer id="contact" class="relative z-10 border-t border-indigo-500/20 bg-[#04070f] py-16 px-4 text-center">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Ready for Deployment</span>
+    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Let's automate something.</h2>
+    <p class="text-slate-400 text-base">Open to n8n and AI automation work, freelance or full time.</p>
+
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <a href="mailto:gbrygx@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-indigo-400 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all">
+        <svg class="w-5 h-5"><use href="#ml"/></svg>
+        <span>gbrygx@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/mostafa-elgabry" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0b1120] border border-slate-700 hover:border-indigo-400 transition-all">
+        <svg class="w-5 h-5"><use href="#li"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://github.com/gabryGX" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-200 bg-[#0b1120] border border-slate-700 hover:border-emerald-400 transition-all">
+        <svg class="w-5 h-5"><use href="#gh"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+
+    <p class="pt-6 text-xs text-slate-500">© 2026 Mostafa Elgabry</p>
+  </div>
+</footer>
+
+<!-- Floating portfolio assistant (keyword search over project notes) -->
+<div class="fixed bottom-5 right-5 z-50">
+  <div id="ai-chat-box" class="hidden mb-3 w-[340px] sm:w-[390px] rounded-2xl border border-indigo-500/45 bg-[#090e1c]/95 backdrop-blur-xl shadow-2xl shadow-black/90 overflow-hidden">
+    <!-- Chat Header -->
+    <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-emerald-500/20 to-indigo-500/20 border-b border-indigo-500/25">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 node-active"></span>
+        <div>
+          <strong class="text-xs sm:text-sm text-white block leading-tight">GBRY Portfolio Assistant</strong>
+          <span class="text-[10px] text-emerald-300 font-mono">Answers from 4 project notes + background</span>
+        </div>
+      </div>
+      <button onclick="toggleChatWidget()" class="text-slate-400 hover:text-white text-lg leading-none cursor-pointer px-1" aria-label="Close chat">✕</button>
+    </div>
+
+    <!-- Chat History -->
+    <div id="chat-messages" class="p-3.5 h-64 overflow-y-auto space-y-3 text-xs leading-relaxed">
+      <div class="p-3 rounded-xl bg-slate-800/90 text-slate-200 border border-slate-700/70">
+        أهلاً بك يا هندسة! 👋 أنا <strong>GBRY Agent</strong> وبجاوب من ملاحظات مشاريع المهندس <strong>مصطفى الجابري</strong> (Darak AI، Dawaa، Kaafeen، HR RAG) وخبرته الهندسية (PMP®/RMP®). اسألني أي سؤال بالعربي أو الإنجليزي!
+      </div>
+    </div>
+
+    <!-- Quick Suggested Prompts -->
+    <div class="px-3 py-2 border-t border-slate-800/90 bg-[#060a14] flex flex-wrap gap-1.5">
+      <button onclick="submitAgentQuery('اشرح مشروع دارك Darak AI بالتفصيل')" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 cursor-pointer">🏠 Darak AI</button>
+      <button onclick="submitAgentQuery('كيف يعمل بوت الصيدلية Dawaa؟')" class="text-[11px] px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 cursor-pointer">💊 Dawaa Bot</button>
+      <button onclick="submitAgentQuery('مشروع كافيين Kaafeen و HR')" class="text-[11px] px-2.5 py-1 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30 hover:bg-pink-500/25 cursor-pointer">☕ Kaafeen &amp; HR</button>
+      <button onclick="submitAgentQuery('ما هي خبرة مصطفى الهندسية و PMP؟')" class="text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer">🏗️ Civil &amp; PMP®</button>
+    </div>
+
+    <!-- Free-Text Input Form -->
+    <form onsubmit="handleChatSubmit(event)" class="p-2.5 border-t border-indigo-500/25 bg-[#070b14] flex items-center gap-2">
+      <input
+        id="chat-input"
+        type="text"
+        placeholder="Ask about Darak, Dawaa, RAG, PMP, or contact..."
+        class="flex-1 bg-slate-900/90 border border-slate-700 focus:border-emerald-400 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none"
+        autocomplete="off"
+      >
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-400 text-slate-950 font-bold text-xs hover:bg-emerald-300 transition-colors cursor-pointer">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <!-- Toggle Button -->
+  <button onclick="toggleChatWidget()" aria-label="Open GBRY AI Assistant" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-400 to-indigo-500 text-slate-950 font-bold text-xs sm:text-sm shadow-xl shadow-emerald-500/25 hover:scale-105 transition-transform cursor-pointer">
+    <span>🤖 Ask GBRY AI</span>
+  </button>
+</div>
+
+<!-- Fullscreen Image Lightbox -->
+<div id="lb"><img alt="Enlarged project screenshot"></div>
+
+<script>
+// ============================================================================
+// 1. STRUCTURED KNOWLEDGE BASE FOR GBRY_RAG AGENT (ALL 5 PROJECTS + BIO)
+// ============================================================================
+const GBRY_KB = [
+  {
+    id: 'madny',
+    title: 'MADNY-AI (مدني AI) — Construction Project Controls Agent',
+    link: '#proj-madny',
+    keywords: ['madny', 'construction', 'cost control', 'cpi', 'spi', 'evm', 'drawing', 'drawings', 'rfi', 'ncr', 'submittal', 'latest', 'مدني ai', 'مدني اي', 'إنشاءات', 'انشاءات', 'كوست', 'تكلفة', 'لوحات', 'مستندات', 'أحدث', 'احدث', 'آخر مشروع', 'اخر مشروع'],
+    en: 'MADNY-AI is Mostafa’s latest project: send a cost workbook, drawing register or technical document on WhatsApp or through a form. Code calculates CPI, SPI, variances and revisions, Gemini writes the brief, and the report arrives by email in English and Arabic with a short WhatsApp summary. It uses synthetic demo data and every decision stays with the engineer.',
+    ar: 'مشروع MADNY-AI (مدني AI) هو أحدث مشروع: تبعت ملف تكلفة أو سجل لوحات أو مستند فني على واتساب أو من فورم، الكود يحسب CPI وSPI والانحرافات وآخر Revision، وGemini يكتب الملخص، والتقرير يوصل على الإيميل عربي وإنجليزي مع ملخص على الواتساب. البيانات تجريبية والقرار للمهندس.'
+  },
+  {
+    id: 'darak',
+    title: 'Darak AI (دارك) — Real-Estate Listing Matcher & RAG Consultant',
+    link: '#proj-darak',
+    keywords: ['darak', 'real estate', 'property', 'rag', 'listing', 'fair price', 'دارك', 'عقار', 'عقارات', 'شقة', 'شقق', 'تخرج', 'hybrid', 'guardrails', 'agent', 'سعر'],
+    en: 'Darak AI (دارك) is Mostafa’s DEPI Round 5 graduation project—an end-to-end Egyptian real-estate consultant supporting Egyptian Arabic & English. It features 5 pipelines in 1 n8n workflow + a parallel Error Alert workflow (Sheets + Email), 4 channels (Web chat, Telegram, Register tab, n8n forms), PII masking & self-healing LLM extraction, Hybrid RAG (vector search + deterministic JS rules for area/budget/rooms/payment rebuilding every 6h), fair-price m² estimation vs area median, prompt-injection guardrails, and a 7-case LLM-judge benchmark over 200 listings.',
+    ar: 'مشروع دارك (Darak AI) هو مشروع تخرج م. مصطفى الجابري في منحة DEPI (الدفعة الخامسة). هو مستشار عقاري ذكي للسوق المصري يفهم اللهجة المصرية والإنجليزية ويرد بنفس اللغة. مبني بـ 5 Pipelines داخل Workflow واحد في n8n + نظام مراقبة أخطاء موازي (Sheets + Email). يعتمد على Hybrid RAG (بحث دلالي + فلترة صارمة بالكود للمساحة والميزانية والغرف)، مع تقدير السعر العادل للمتر مقارنة بمتوسط المنطقة، وحماية ضد Prompt Injection وروابط للإعلانات الأصلية.'
+  },
+  {
+    id: 'dawaa',
+    title: 'Dawaa — AI Pharmacy Assistant (WhatsApp + Telegram)',
+    link: '#proj-dawaa',
+    keywords: ['dawaa', 'pharmacy', 'medicine', 'prescription', 'voice', 'whatsapp', 'دواء', 'صيدلية', 'روشتة', 'صوت', 'فويس', 'واتساب', 'ادوية', 'أدوية'],
+    en: 'Dawaa is a multimodal AI Pharmacy Assistant on WhatsApp. Customers can send text messages, voice notes, or prescription photos. Gemini 2.5 Flash extracts medication names and quantities, deterministic Code nodes match the pharmacy catalog, and any unclear or low-confidence order is routed to the pharmacist on Telegram with inline Approve and Reject buttons (Human-in-the-Loop) before stock is updated in Google Sheets.',
+    ar: 'مشروع دواء (Dawaa) هو مساعد صيدلية ذكي على واتساب يستقبل الطلبات كنص أو تسجيل صوتي (Voice Note) أو صورة روشتة. يقوم Gemini 2.5 Flash بقراءة الطلب واستخراج الأدوية، ثم يطابق الكود الأصناف والأسعار بدقة، وأي طلب غير واضح يُرسل فوراً للصيدلي على تيليجرام بأزرار موافقة أو رفض (Human-in-the-Loop) قبل تعديل المخزون في Google Sheets.'
+  },
+  {
+    id: 'kaafeen',
+    title: 'Kaafeen Café — Omnichannel DM Ordering (Messenger & Instagram)',
+    link: '#proj-kaafeen',
+    keywords: ['kaafeen', 'cafe', 'coffee', 'instagram', 'messenger', 'franco', 'meta', 'kitchen', 'كافيين', 'كافيه', 'قهوة', 'انستجرام', 'ماسنجر', 'فرانكو', 'مطبخ', 'اوردر'],
+    en: 'Kaafeen Café automates food & drink orders arriving via Instagram and Facebook Messenger DMs (Meta Graph API) in Arabic, English, or Franco-Arab. Gemini extracts customer intent and items, every single price is fetched deterministically from Google Sheets (prices come from the sheet, never from the AI), the kitchen receives an instant Telegram ticket, and the customer gets automated status notifications at every step.',
+    ar: 'مشروع كافيين (Kaafeen Café) لأتمتة الطلبات عبر رسائل Instagram و Messenger باستخدام Meta Graph API. يفهم رسائل العملاء بالعربي والإنجليزي والفرانكو، يستخرج Gemini تفاصيل الطلب، وتُؤخذ الأسعار من Google Sheets وليس من الذكاء الاصطناعي، ثم يصل تيكت للمطبخ على تيليجرام مع إشعارات لحظية للعميل.'
+  },
+  {
+    id: 'hr',
+    title: 'GBRY_N8 — AI HR & Career Automation Suite',
+    link: '#proj-hr',
+    keywords: ['hr', 'cv', 'resume', 'career', 'coach', 'policy', 'gmail', 'اتش ار', 'سي في', 'سيرة ذاتية', 'توظيف', 'ايميل', 'موارد بشرية'],
+    en: 'GBRY_N8 HR Suite combines three workflows: (1) an internal HR Policy RAG Assistant, (2) an automated CV Scanner that scores incoming resumes against job criteria, and (3) an AI Career Coach that emails candidates a structured feedback report with actionable next steps via Gmail. Includes sanitized JSON blueprints on GitHub.',
+    ar: 'منظومة GBRY_N8 للموارد البشرية وتطوير المسار المهني وتضم 3 أنظمة: مساعد ذكي لسياسات الشركة باستخدام RAG، ونظام فحص وتقييم السير الذاتية (CV Scoring)، ومستشار مهني (Career Coach) يرسل للمتقدمين تقريراً مفصلاً عبر Gmail بالخطوات المقترحة للتطوير.'
+  },
+  {
+    id: 'engineering',
+    title: 'Civil Engineering Background (7+ Years) · PMP® · RMP®',
+    link: '#about',
+    keywords: ['civil', 'engineer', 'pmp', 'rmp', 'qc', 'quality', 'gpc', 'new capital', 'report', '300', '83%', 'هندسة', 'مدني', 'جودة', 'العاصمة', 'تقارير', 'خبرة', 'شهادات'],
+    en: 'Eng. Mostafa Elgabry holds a B.Sc. in Civil Engineering along with PMP® and RMP® certifications. With 7+ years in Quality Control and Technical Office Cost Control at G.P.C. (New Capital & mega projects, monitoring 10+ batching plants), he manages ~300 engineering reports monthly and built an n8n AI agent that cut test-report turnaround by 83% (from 6 hours down to 1 hour).',
+    ar: 'المهندس مصطفى الجابري مهندس مدني بخبرة أكثر من 7 سنوات في رقابة الجودة (QC) والمكتب الفني وضبط التكاليف بشركة G.P.C. في العاصمة الإدارية والمشاريع الكبرى (ومتابعة أكثر من 10 محطات خلط خرسانة)، وحاصل على شهادتي PMP® و RMP®. يدير حوالي 300 تقرير شهرياً، وبنى نظام أتمتة بـ n8n قلّل وقت إعداد تقارير الاختبارات بنسبة 83% (من 6 ساعات إلى ساعة واحدة).'
+  },
+  {
+    id: 'methodology',
+    title: 'How Mostafa Builds — "AI Reads, Code Decides"',
+    link: '#skills',
+    keywords: ['how', 'build', 'hallucination', 'error', 'architecture', 'rules', 'guardrail', 'stack', 'n8n', 'gemini', 'هلوسة', 'اخطاء', 'أخطاء', 'طريقة', 'منهجية', 'كود', 'تقنيات'],
+    en: 'Mostafa’s engineering philosophy rests on 4 pillars: (1) AI reads, code decides—Gemini handles unstructured language while JavaScript code enforces pricing, stock, and filtering rules; (2) Human-in-the-loop via Telegram approval buttons for low-confidence cases; (3) Parallel error-alert workflows (in most projects) + API retries; (4) Sanitized JSON blueprints with zero exposed API keys.',
+    ar: 'منهجية م. مصطفى في بناء الأتمتة تعتمد على 4 قواعد هندسية: (1) الذكاء الاصطناعي يفهم اللغة والكود يتخذ القرار (الأسعار والمخزون والفلترة في Code Nodes لمنع الهلوسة)، (2) إشراك العنصر البشري (Human-in-the-loop) عبر تيليجرام للحالات غير المؤكدة، (3) وجود Error Workflow مستقل في معظم المشاريع مع إعادة المحاولة، (4) توثيق كامل وملفات JSON آمنة بدون أي مفاتيح API مكشوفة.'
+  },
+  {
+    id: 'depi',
+    title: 'DEPI Graduate · Round 5',
+    link: '#about',
+    keywords: ['depi', 'round 5', 'graduate', 'graduation', 'program', 'track', 'pioneers', 'ديبي', 'رواد', 'منحة', 'خريج', 'التدريب'],
+    en: 'Mostafa graduated from the Digital Egypt Pioneers Initiative (DEPI), Round 5, in the AI &amp; Data Science track “AI Automation Workflow with n8n”. The track covered prompt engineering, AI agents, n8n automation, agents at scale, and security and governance. He finished with his graduation project, Darak AI, and delivered freelance tasks as part of the program.',
+    ar: 'تخرّج م. مصطفى من مبادرة رواد مصر الرقمية (DEPI) الدفعة الخامسة، مسار AI &amp; Data Science: “AI Automation Workflow with n8n”. غطّى المسار هندسة الـ Prompts ووكلاء الذكاء الاصطناعي وأتمتة n8n والأمان والحوكمة. أنهى المنحة بمشروع التخرج Darak AI وسلّم مهام فريلانس ضمن البرنامج.'
+  },
+  {
+    id: 'stack',
+    title: 'Skills &amp; Tools',
+    link: '#skills',
+    keywords: ['skills', 'tools', 'technologies', 'javascript', 'مهارات', 'المهارات', 'ادوات', 'أدوات'],
+    en: 'n8n (webhooks, sub-workflows, error workflows, retries), Gemini and prompt engineering, RAG, JavaScript code nodes, JSON, Google Sheets, Drive and Gmail, Telegram, WhatsApp and Messenger APIs, and Make.com.',
+    ar: 'n8n (Webhooks وSub-workflows وError workflows وإعادة المحاولة)، وGemini وهندسة الـ Prompts، وRAG، وCode nodes بـ JavaScript، وJSON، وGoogle Sheets وDrive وGmail، وواجهات Telegram وWhatsApp وMessenger، وMake.com.'
+  },
+  {
+    id: 'demo',
+    title: 'Demo data &amp; what is real',
+    link: '#work',
+    keywords: ['demo data', 'sample data', 'simulation', 'simulated', 'is it real', 'real data', 'تجريبي', 'تجريبية', 'محاكي', 'حقيقي', 'حقيقية'],
+    en: 'The five portfolio projects use sample data, and the Dawaa, Kaafeen and MADNY-AI demo pages are front-end simulations. The n8n workflows are shared as sanitized JSON. The 83% faster reports and ~300 reports a month come from his work at G.P.C.',
+    ar: 'مشاريع البورتفوليو الخمسة تستخدم بيانات تجريبية، وصفحات Dawaa وKaafeen وMADNY-AI التجريبية محاكاة في الواجهة. أما الـ workflows نفسها فمتاحة كملفات JSON منظفة. نسبة 83% و300 تقرير شهريًا من شغله الفعلي في G.P.C.'
+  },
+  {
+    id: 'contact',
+    title: 'Contact & Hiring Eng. Mostafa Elgabry',
+    link: '#contact',
+    keywords: ['contact', 'hire', 'email', 'linkedin', 'github', 'freelance', 'job', 'تواصل', 'ايميل', 'وظيفة', 'فريلانس', 'شغل', 'رقم'],
+    en: 'Eng. Mostafa Elgabry is open to full-time n8n & AI Automation roles as well as end-to-end freelance automation builds. Email: gbrygx@gmail.com | LinkedIn: linkedin.com/in/mostafa-elgabry | GitHub: github.com/gabryGX.',
+    ar: 'م. مصطفى الجابري متاح للعمل بدوام كامل (Full-time) أو مشاريع الفريلانس في أتمتة الأعمال والذكاء الاصطناعي. للتواصل المباشر عبر الإيميل: gbrygx@gmail.com أو LinkedIn: linkedin.com/in/mostafa-elgabry أو GitHub: github.com/gabryGX.'
+  }
+];
+
+function isArabicText(text) {
+  return /[\u0600-\u06FF]/.test(text);
+}
+
+// MADNY-AI: route project questions here and answer the detail that was asked
+function madnyAnswer(q, arMode) {
+  const about = /madny|مدني\s*ai|مدنى\s*ai|مدني\s*اي|(مشروع|نظام|ايجنت|إيجنت|بوت|فيديو|محاكي|ديمو)[^.؟?]{0,25}(مدني|مدنى|المدني|المدنى|مدنية|المدنية|المهندسين|المقاولات)|مقاولات|المقاولات|إنشاءات|انشاءات|كونستراكشن|construction|civil[^.?]{0,20}(project|agent|system|automation)|كوست\s*كنترول|cost\s*control|latest|newest|(المشروع|مشروع)\s*(الأخير|الاخير|الجديد)|(آخر|اخر|أحدث|احدث)\s*مشروع|^\s*(مدني|مدنى)\s*[؟?]?\s*$/i;
+  if (!about.test(q)) return null;
+  let ar, en;
+  if (/فيديو|ديمو|محاكي|أجرب|اجرب|اشوفه|أشوفه|video|demo|simulator|try/i.test(q)) {
+    ar = 'الفيديو والسكرين شوت موجودين في كارت المشروع، وفيه <a href="madny-ai/" class="underline text-emerald-300">محاكي تفاعلي</a> تجرّبه من المتصفح ببيانات تجريبية.';
+    en = 'The video and screenshots are on the project card, and there is an <a href="madny-ai/" class="underline text-emerald-300">interactive simulator</a> with demo data.';
+  } else if (/ازاي|إزاي|بيشتغل|طريقة|خطوات|ورك\s*فلو|how|work|flow|steps/i.test(q)) {
+    ar = 'الخطوات: ١) تبعت الملف على واتساب أو ترفعه من فورم. ٢) n8n يعرف نوعه. ٣) الكود يحسب الأرقام ويحدد البنود المحتاجة متابعة. ٤) Gemini يكتب الملخص والأولويات. ٥) التقرير يوصل على الإيميل عربي وإنجليزي، وملخص على الواتساب.';
+    en = 'Steps: 1) Send the file on WhatsApp or upload it through a form. 2) n8n detects its type. 3) Code calculates the figures and flags items. 4) Gemini writes the summary and priorities. 5) The report arrives by email in English and Arabic, with a WhatsApp summary.';
+  } else if (/أدوات|ادوات|تقنيات|استخدم|مبني|tools|stack|tech|built/i.test(q)) {
+    ar = 'مبني بـ n8n وGoogle Gemini وWhatsApp Cloud API وGmail، مع JavaScript في الـ Code nodes للحسابات.';
+    en = 'Built with n8n, Google Gemini, WhatsApp Cloud API and Gmail, with JavaScript Code nodes for the calculations.';
+  } else if (/ملف|ملفات|بيقرا|بيقرأ|يقبل|file|input|format|pdf|excel|word/i.test(q)) {
+    ar = 'بيقبل ثلاث أنواع: تقرير تكلفة (Excel) ويحسب CPI وSPI، وسجل لوحات (Excel) ويحدد آخر Revision والمعتمد للتنفيذ، ومستندات فنية (PDF / Word) زي RFI واعتماد المواد.';
+    en = 'Three inputs: a cost workbook (Excel) for CPI and SPI, a drawing register (Excel) for latest and approved revisions, and technical documents (PDF / Word) such as RFIs and material submittals.';
+  } else {
+    ar = 'MADNY-AI (مدني AI) هو أحدث مشروع: بيحوّل ملفات المشروع الإنشائي (تكلفة، لوحات، مستندات) لتقرير بالأولويات والإجراءات على الإيميل والواتساب. الكود بيحسب، والذكاء الاصطناعي بيشرح، والقرار للمهندس. تقدر تسأل: بيشتغل إزاي؟ بيقرا أنهي ملفات؟ فين الديمو؟';
+    en = 'MADNY-AI is the latest project: it turns construction files (cost, drawings, documents) into a prioritised report by email and WhatsApp. Code calculates, AI explains, the engineer decides. You can ask how it works, which files it reads, or where the demo is.';
+  }
+  return `<div><strong class="text-emerald-400 block mb-1">MADNY-AI (مدني AI) — Construction Project Controls</strong><p>${arMode ? ar : en}</p><a href="#proj-madny" onclick="toggleChatWidget()" class="inline-block mt-2 text-[11px] font-bold text-indigo-300 hover:underline">${arMode ? '← الانتقال للمشروع' : 'Jump to the project →'}</a></div>`;
+}
+
+function retrieveFromKB(query) {
+  const q = query.toLowerCase().trim();
+  const arMode = isArabicText(query);
+  const madny = madnyAnswer(q, arMode);
+  if (madny) return madny;
+
+  // Score each KB document by keyword matches
+  const scored = GBRY_KB.map(doc => {
+    let score = 0;
+    for (const kw of doc.keywords) {
+      const k = kw.toLowerCase();
+      const latin = /^[a-z0-9.®%+-]+$/.test(k);
+      const hit = latin ? new RegExp('(^|[^a-z0-9])' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)').test(q) : q.includes(k);
+      if (hit) {
+        score += kw.length > 3 ? 3 : 2;
+      }
+    }
+    return { doc, score };
+  }).sort((a, b) => b.score - a.score);
+
+  const best = scored[0];
+  if (!best || best.score === 0) {
+    return arMode
+      ? 'م. مصطفى الجابري مهندس أتمتة وذكاء اصطناعي (n8n & Gemini) بخلفية هندسية +7 سنوات وشهادتي PMP® و RMP®. نفّذ 5 أنظمة متكاملة: <strong>MADNY-AI</strong> للتحكم في المشاريع الإنشائية، مستشار العقارات <strong>Darak AI</strong>، مساعد الصيدلية <strong>Dawaa</strong>، نظام طلبات <strong>Kaafeen Café</strong>، ومنظومة <strong>GBRY_N8 HR</strong>. تحب تسأل عن أي مشروع فيهم؟'
+      : 'Eng. Mostafa Elgabry builds end-to-end <strong>n8n & Gemini AI workflows</strong> backed by 7+ years of Civil Engineering (PMP®/RMP®) discipline. His 5 featured systems are <strong>MADNY-AI</strong> (Construction project controls), <strong>Darak AI</strong> (Real-Estate RAG), <strong>Dawaa</strong> (WhatsApp Pharmacy), <strong>Kaafeen Café</strong> (Omnichannel DM ordering), and <strong>GBRY_N8 HR</strong>. Which system would you like to explore?';
+  }
+
+  const answerText = arMode ? best.doc.ar : best.doc.en;
+  const jumpLabel = arMode ? '← الانتقال للقسم في الصفحة' : 'Jump to section →';
+  return `<div><strong class="text-emerald-400 block mb-1">${best.doc.title}</strong><p>${answerText}</p><a href="${best.doc.link}" onclick="toggleChatWidget()" class="inline-block mt-2 text-[11px] font-bold text-indigo-300 hover:underline">${jumpLabel}</a></div>`;
+}
+
+function toggleChatWidget() {
+  const box = document.getElementById('ai-chat-box');
+  box.classList.toggle('hidden');
+  if (!box.classList.contains('hidden')) {
+    setTimeout(() => document.getElementById('chat-input').focus(), 80);
+  }
+}
+
+function submitAgentQuery(text) {
+  const query = text.trim();
+  if (!query) return;
+  const chat = document.getElementById('chat-messages');
+  const dirAttr = isArabicText(query) ? 'dir="rtl"' : 'dir="ltr"';
+
+  chat.innerHTML += `<div ${dirAttr} class="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-100 border border-indigo-500/35 ml-6">${escapeHtml(query)}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+
+  setTimeout(() => {
+    const replyHtml = retrieveFromKB(query);
+    const replyDir = isArabicText(query) ? 'dir="rtl"' : 'dir="ltr"';
+    chat.innerHTML += `<div ${replyDir} class="p-3 rounded-xl bg-slate-800/95 text-slate-200 border border-emerald-500/35 mr-3">${replyHtml}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 240);
+}
+
+function handleChatSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('chat-input');
+  const val = input.value;
+  input.value = '';
+  submitAgentQuery(val);
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+// ============================================================================
+// 2. GRACEFUL MEDIA FALLBACK (ONLY WHEN PREVIEWED WITHOUT LOCAL FOLDERS)
+// ============================================================================
+function handleMediaFallback(imgEl, title, path) {
+  const card = document.createElement('div');
+  card.className = imgEl.className + ' p-4 rounded-xl border border-dashed border-indigo-500/40 bg-[#070c18] flex flex-col justify-between min-h-[135px]';
+  card.innerHTML = `
+    <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400">
+      <span>[SCREENSHOT ASSET]</span>
+      <span>PNG</span>
+    </div>
+    <div class="my-2">
+      <strong class="text-xs sm:text-sm text-slate-200 block">${title}</strong>
+      <code class="text-[10px] text-slate-500 break-all">${path}</code>
+    </div>
+    <span class="text-[10px] text-indigo-300/80">Loads automatically when hosted with repo folders</span>
+  `;
+  imgEl.replaceWith(card);
+}
+
+function handleVideoFallback(vidEl, title, path) {
+  const card = document.createElement('div');
+  card.className = 'p-4 rounded-xl border border-dashed border-pink-500/40 bg-[#070c18] flex flex-col justify-between min-h-[135px]';
+  card.innerHTML = `
+    <div class="flex items-center justify-between text-[10px] font-mono text-pink-400">
+      <span>[DEMO VIDEO ASSET]</span>
+      <span>MP4</span>
+    </div>
+    <div class="my-2">
+      <strong class="text-xs sm:text-sm text-slate-200 block">${title}</strong>
+      <code class="text-[10px] text-slate-500 break-all">${path}</code>
+    </div>
+    <span class="text-[10px] text-indigo-300/80">Loads automatically when hosted with repo folders</span>
+  `;
+  vidEl.replaceWith(card);
+}
+
+// ============================================================================
+// 3. SCROLL PROGRESS, CANVAS NETWORK, TYPING & INTERACTIVE CONTROLS
+// ============================================================================
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  document.getElementById('scroll-progress').style.width = pct + '%';
+});
+
+const cv = document.getElementById('net');
+const ctx = cv.getContext('2d');
+let W, H, nodes = [];
+const mouse = { x: -999, y: -999 };
+
+window.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+function resizeCanvas() {
+  W = cv.width = window.innerWidth;
+  H = cv.height = window.innerHeight;
+  const count = Math.min(60, Math.floor(W / 22));
+  nodes = Array.from({ length: count }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.32,
+    vy: (Math.random() - 0.5) * 0.32
+  }));
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+let pulseClock = 0;
+(function animateNetwork() {
+  ctx.clearRect(0, 0, W, H);
+  pulseClock += 0.012;
+
+  for (const n of nodes) {
+    n.x += n.vx;
+    n.y += n.vy;
+    if (n.x < 0 || n.x > W) n.vx *= -1;
+    if (n.y < 0 || n.y > H) n.vy *= -1;
+
+    const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+    if (md < 165) {
+      ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - md / 165) * 0.42})`;
+      ctx.beginPath();
+      ctx.moveTo(n.x, n.y);
+      ctx.lineTo(mouse.x, mouse.y);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#34d39988';
+    ctx.fillRect(n.x - 2, n.y - 2, 4, 4);
+  }
+
+  for (let i = 0; i < nodes.length; i++) {
+    for (let j = i + 1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 150) {
+        ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - d / 150) * 0.48})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+
+        const p = (pulseClock + i * 0.37) % 1;
+        ctx.fillStyle = '#f472b6';
+        ctx.fillRect(a.x + (b.x - a.x) * p - 1.5, a.y + (b.y - a.y) * p - 1.5, 3, 3);
+      }
+    }
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    requestAnimationFrame(animateNetwork);
+  }
+})();
+
+// Typing Headline
+const phrases = ['n8n & AI workflows', 'Gemini agents', 'WhatsApp & Telegram bots'];
+let pi = 0, ci = 0, deleting = false;
+const typingEl = document.getElementById('typing-target');
+
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  (function typeLoop() {
+    const word = phrases[pi];
+    typingEl.textContent = word.slice(0, ci);
+    if (!deleting && ci < word.length) {
+      ci++;
+      setTimeout(typeLoop, 70);
+    } else if (!deleting) {
+      deleting = true;
+      setTimeout(typeLoop, 1600);
+    } else if (ci > 0) {
+      ci--;
+      setTimeout(typeLoop, 35);
+    } else {
+      deleting = false;
+      pi = (pi + 1) % phrases.length;
+      setTimeout(typeLoop, 300);
+    }
+  })();
+}
+
+// Live n8n Execution Simulator
+let simRunning = false;
+function triggerWorkflowSim() {
+  if (simRunning) return;
+  simRunning = true;
+  const statusEl = document.getElementById('sim-status');
+  const latencyEl = document.getElementById('sim-latency');
+  const stepsEl = document.getElementById('sim-steps');
+  const btn = document.getElementById('run-sim-btn');
+
+  btn.textContent = '⏳ Running...';
+  statusEl.className = 'text-amber-400';
+  statusEl.textContent = '● EXECUTING PIPELINE...';
+
+  const scenarios = [
+    {
+      lat: '1.14s',
+      steps: [
+        ['[1. Webhook]', 'WhatsApp voice note received (ar-EG)'],
+        ['[2. Gemini 2.5]', 'Transcribed & extracted 3 medicines + qty'],
+        ['[3. Code Guard]', 'Stock & price matched deterministically'],
+        ['[4. Telegram]', 'Sent pharmacist approval card + Sheets sync']
+      ]
+    },
+    {
+      lat: '1.32s',
+      steps: [
+        ['[1. Web Chat]', 'Query: "شقة 3 غرف في التجمع ميزانية 5 مليون"'],
+        ['[2. Hybrid RAG]', 'Vector search + JS strict budget/area filter'],
+        ['[3. Fair Price]', 'Compared EGP/m² vs area median (+estimate tag)'],
+        ['[4. Response]', 'Delivered verified listings + original ad links']
+      ]
+    }
+  ];
+  const pick = scenarios[Math.floor(Math.random() * scenarios.length)];
+
+  stepsEl.innerHTML = '';
+  pick.steps.forEach((st, idx) => {
+    setTimeout(() => {
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 p-1.5 rounded bg-emerald-950/30 border border-emerald-500/30 transition-all';
+      row.innerHTML = `<span class="text-emerald-400">✓</span><span class="text-indigo-300 font-semibold">${st[0]}</span><span class="truncate text-slate-300">${st[1]}</span>`;
+      stepsEl.appendChild(row);
+
+      if (idx === pick.steps.length - 1) {
+        statusEl.className = 'text-emerald-400';
+        statusEl.textContent = '● SUCCESS (200 OK)';
+        latencyEl.textContent = 'Latency: ' + pick.lat;
+        btn.textContent = '▶ Trigger Run';
+        simRunning = false;
+      }
+    }, (idx + 1) * 380);
+  });
+}
+
+// Darak AI 5-Stage Pipeline Inspector
+const darakStagesData = [
+  {
+    title: '1 · Daily ingestion & self-healing extraction',
+    desc: 'Masks phones and emails, extracts fields with an LLM, validates the schema, retries with a stronger model, and flags what is still bad as needs_review.'
+  },
+  {
+    title: '2 · Hybrid RAG index & matching',
+    desc: 'Vector search finds candidates. Code enforces area, budget, rooms and payment. The AI only explains why a listing fits. The index rebuilds on start and every 6 hours.'
+  },
+  {
+    title: '3 · Property Agent & evaluation',
+    desc: 'One agent for web chat and Telegram with per-session memory and tools: RAG search, listings lookup, save buyer, and escalate to a human. Scored on 7 benchmark cases by an LLM judge.'
+  },
+  {
+    title: '4 · Registration & delivery',
+    desc: 'Compares price per m² with the area median, needs a minimum number of comparables, always labels fair-price results as estimates, and attaches the original ad link to every recommendation.'
+  },
+  {
+    title: '5 · Monitoring',
+    desc: 'Any node failure is logged to Sheets and emailed in parallel, so the alert still goes out if Sheets is down.'
+  }
+];
+
+function selectDarakStage(index) {
+  const btns = document.querySelectorAll('.darak-stage-btn');
+  btns.forEach((b, i) => {
+    if (i === index) {
+      b.className = 'darak-stage-btn active px-3.5 py-2 rounded-xl text-xs font-semibold border border-emerald-400 bg-emerald-500/20 text-emerald-200 cursor-pointer transition-all';
+    } else {
+      b.className = 'darak-stage-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-indigo-500/35 bg-indigo-500/10 text-slate-300 hover:border-emerald-400/50 cursor-pointer transition-all';
+    }
+  });
+  const detail = document.getElementById('darak-stage-detail');
+  detail.innerHTML = `<strong class="text-emerald-400">${darakStagesData[index].title}:</strong> ${darakStagesData[index].desc}`;
+}
+
+// Project Filter Tabs
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#0b1120] text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all cursor-pointer';
+    });
+    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-400 text-slate-950 transition-all cursor-pointer';
+
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-item').forEach(item => {
+      const cats = item.dataset.cat || '';
+      item.style.display = (filter === 'all' || cats.includes(filter)) ? 'block' : 'none';
+    });
+  });
+});
+
+// Reveal on Scroll + KPI Counters
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => revealObs.observe(el));
+
+document.querySelectorAll('[data-n]').forEach(el => {
+  const target = +el.dataset.n;
+  const suffix = el.dataset.s || '';
+  let current = 0;
+  const step = Math.max(1, Math.floor(target / 40));
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = current + suffix;
+  }, 35);
+});
+
+// Spotlight Glow & 3D Tilt
+document.querySelectorAll('.spotlight-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+
+    if (card.classList.contains('tilt-card')) {
+      const px = x / rect.width - 0.5;
+      const py = y / rect.height - 0.5;
+      card.style.transform = `perspective(650px) rotateY(${px * 9}deg) rotateX(${-py * 9}deg)`;
+    }
+  });
+  card.addEventListener('mouseleave', () => {
+    if (card.classList.contains('tilt-card')) {
+      card.style.transform = '';
+    }
+  });
+});
+
+// Image Lightbox
+const lb = document.getElementById('lb');
+const lbImg = lb.querySelector('img');
+document.querySelectorAll('.shots img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lb.style.display = 'flex';
+  });
+});
+lb.addEventListener('click', () => lb.style.display = 'none');
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') lb.style.display = 'none';
+});
+</script>
+</body>
+</html>
